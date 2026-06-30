@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Night for You</title>
+    <style>
+        /* This is where the CSS goes */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #050a14;
+            color: #ffffff;
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        #message {
+            font-size: 1.5rem;
+            opacity: 0;
+            transition: opacity 2s ease-in-out;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="message">hey.</div>
+
+    <script>
+        /* This is where the JavaScript goes */
+        const messages = [
+            "hey.", 
+            "Happy Birthday :)", 
+            "I wanted to make something for you.", 
+            "Instead of just sending a message.", 
+            "Hope you have the best day."
+        ];
+        
+        const el = document.getElementById('message');
+        let i = 0;
+
+        function updateMessage() {
+            el.style.opacity = 0;
+            setTimeout(() => {
+                if (i < messages.length) {
+                    el.innerText = messages[i];
+                    el.style.opacity = 1;
+                    i++;
+                    setTimeout(updateMessage, 3000); // Wait 3 seconds
+                }
+            }, 2000); // Fade time
+        }
+
+        // Start the sequence when the page is clicked (browsers block auto-audio/animation)
+        document.body.addEventListener('click', () => {
+            updateMessage();
+        }, { once: true });
+    </script>
+</body>
+</html>
